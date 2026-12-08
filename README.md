@@ -94,7 +94,7 @@ This project solves this by:
 | **Dropout** | `0.3` |
 | **Max Sequence Length** | `100` characters |
 | **Vocabulary Size** | `233` tokens (NFC-normalized Vietnamese vowels/consonants + digits + punctuation + `<pad>`, `<sos>`, `<eos>`, `<unk>`) |
-| **Optimizer** | `AdamW` ($\text{lr}=5\times 10^{-4}$, $\beta_1=0.9, \beta_2=0.98$, $\text{weight\_decay}=0.01$) |
+| **Optimizer** | `AdamW` (`lr=5e-4`, `betas=(0.9, 0.98)`, `weight_decay=0.01`) |
 | **Loss Function** | `CrossEntropyLoss` (ignore index `0`, label smoothing `0.1`) |
 | **Learning Rate Scheduler** | `ReduceLROnPlateau(factor=0.5, patience=2)` |
 
