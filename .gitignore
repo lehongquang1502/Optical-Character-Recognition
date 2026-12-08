@@ -10,7 +10,11 @@ __pycache__/
 *$py.class
 .ipynb_checkpoints/
 
+# Generated OCR test reports and images
+/test/results/
+
 # Virtual environments
+.venv/
 venv/
 env/
 .env

@@ -117,17 +117,22 @@ This project solves this by:
 
 ## 📦 Installation & Requirements
 
-Ensure you have Python 3.8+ and PyTorch installed.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run these commands from the repository root. The project uses Python 3.12 and CPU builds of PyTorch. `uv sync --locked` creates `.venv` and installs the versions recorded in `uv.lock`.
 
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/Vietnamese-OCR-Transformer.git
-cd Vietnamese-OCR-Transformer
-
-# Install required dependencies
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118  # Choose your CUDA version
-pip install easyocr pillow numpy matplotlib seaborn
+uv python install 3.12
+uv sync --locked
+uv run --locked python -X utf8 test/test_perspective_ocr.py
 ```
+
+Install the optional CRAFT detector and run the perspective test with detection enabled. EasyOCR may download the detector weights on first use.
+
+```bash
+uv sync --locked --group craft
+uv run --locked --group craft python -X utf8 test/test_perspective_ocr.py --craft
+```
+
+Commit `pyproject.toml` and `uv.lock` together when changing dependencies. Use `uv add` to add a dependency and `uv lock --check` to check whether the lockfile is current.
 
 > **Note**: For Linux environments (e.g. Kaggle / Colab / Ubuntu), install DejaVu fonts for correct Vietnamese rendering:
 > ```bash
@@ -214,8 +219,16 @@ print("Recognized Text:", result_text)
 
 ### 3. Running the Jupyter Notebook
 
-Open and run `OCR.ipynb` in Jupyter Notebook, VS Code, or Kaggle.
-The notebook is self-contained and organized into 12 structured sections:
+For a local Jupyter session, install the notebook group and start JupyterLab:
+
+```bash
+uv sync --locked --group notebook
+uv run --locked --group notebook jupyter lab
+```
+
+In VS Code, select the kernel from `.venv`. The notebook uses Kaggle paths for images, datasets, and checkpoints. Update those paths for a local run, or attach the inputs and make EasyOCR available in Kaggle. Use the standalone perspective test above to load the saved checkpoint directly.
+
+The notebook is organized into 12 sections:
 1. Environment Configuration & Imports
 2. Image Preprocessing & Data Augmentations
 3. Hyperparameters & Transformations
